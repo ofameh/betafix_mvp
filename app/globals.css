@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font loading optimization for better browser consistency */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    @apply bg-white text-black;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  }
+
+  /* Ensure consistent font rendering across browsers */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+          /* Responsive typography improvements */
+        h1 {
+          @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+        }
+      
+        h2 {
+          @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold leading-tight;
+        }
+      
+        h3 {
+          @apply text-lg sm:text-xl md:text-2xl font-semibold leading-tight;
+        }
+      
+        p {
+          @apply text-sm sm:text-base leading-relaxed;
+        }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-grey-800 transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-black border border-grey-300 px-6 py-3 rounded-lg font-medium hover:bg-grey-50 transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-grey-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-grey-200 p-6;
+  }
+  
+  /* Hide scrollbar for webkit browsers */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+  
+  /* Service showcase section improvements */
+  .service-card {
+    transition: all 0.3s ease;
+    transform: translateZ(0);
+  }
+  
+  .service-card:hover {
+    transform: translateY(-8px) translateZ(0);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Smooth scrolling for horizontal containers */
+  .horizontal-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Enhanced scroll behavior for service showcase */
+  .service-showcase-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .service-showcase-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Navigation button improvements */
+  .nav-button {
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+  }
+  
+  .nav-button:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+  
+  .nav-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* Ensure proper card spacing and alignment */
+  .service-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+  
+  @media (max-width: 768px) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
