@@ -70,16 +70,18 @@ export default function CTASection() {
                               <ArrowRight className="w-5 h-5" />
                             </motion.div>
                           </motion.button>
-                         <motion.button 
-                           className="border border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-black transition-colors relative overflow-hidden group"
+                         <motion.a 
+                           href="/litepaper.pdf"
+                           download
+                           className="border border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-black transition-colors relative overflow-hidden group inline-flex items-center justify-center"
                            whileHover={{ scale: 1.02 }}
                            whileTap={{ scale: 0.98 }}
                          >
                            <motion.div
                              className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                            />
-                           <span className="relative z-10 group-hover:text-black">Learn More</span>
-                         </motion.button>
+                           <span className="relative z-10 group-hover:text-black">Download Litepaper</span>
+                         </motion.a>
                        </div>
           </motion.div>
 

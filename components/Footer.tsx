@@ -5,6 +5,9 @@ import { motion } from 'framer-motion'
 import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react'
 import Logo from './Logo'
 
+// Define which links should be disabled
+const disabledLinks = ['/express', '/technology', '/roadmap']
+
 const footerSections = [
   {
     title: 'BetaFix',
@@ -51,6 +54,33 @@ const socialLinks = [
   { icon: Linkedin, href: '#', name: 'LinkedIn' }
 ]
 
+const renderFooterLink = (link: { name: string; href: string }) => {
+  const isDisabled = disabledLinks.includes(link.href)
+  
+  if (isDisabled) {
+    return (
+      <span 
+        className="text-sm text-grey-300 hover:text-white transition-colors duration-200 cursor-not-allowed relative group"
+        title="Coming Soon"
+      >
+        {link.name}
+        <span className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
+          Coming Soon
+        </span>
+      </span>
+    )
+  }
+
+  return (
+    <Link 
+      href={link.href}
+      className="text-sm text-grey-300 hover:text-white transition-colors duration-200"
+    >
+      {link.name}
+    </Link>
+  )
+}
+
 export default function Footer() {
   return (
     <footer className="bg-black text-white">
@@ -84,12 +114,7 @@ export default function Footer() {
                 <ul className="space-y-3">
                   {section.links.map((link) => (
                     <li key={link.name}>
-                      <Link 
-                        href={link.href}
-                        className="text-sm text-grey-300 hover:text-white transition-colors duration-200"
-                      >
-                        {link.name}
-                      </Link>
+                      {renderFooterLink(link)}
                     </li>
                   ))}
                 </ul>
